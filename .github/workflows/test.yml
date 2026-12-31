@@ -1,0 +1,15 @@
+name: Test batch monitor
+on: [push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check syntax
+        run: for f in monitor.sh run.sh jobs/*.sh; do bash -n "$f"; done
+      - name: Run and verify
+        run: |
+          ./run.sh | tee result.txt
+          grep "Success: 1" result.txt
+          grep "Recovered: 1" result.txt
+          grep "Alerts: 1" result.txt
