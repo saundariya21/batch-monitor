@@ -7,3 +7,4 @@ The jobs are simulated for demonstration.
 ## How to run
 
     ./run.sh
+![Tests](https://github.com/saundariya21/batch-monitor/actions/workflows/test.yml/badge.svg)
